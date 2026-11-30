@@ -38,13 +38,12 @@ const handlers = {
     busy: () => showGone('one spot per person', 'You are already in line in another tab.'),
 };
 
-function join() {
+async function join() {
     unlockAudio();
     finished = false;
     show('line');
     $('position').textContent = '-';
-    const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-    socket = new WebSocket(`${protocol}://${location.host}/ws`);
+    socket = new WebSocket(await socketUrl());
     socket.addEventListener('message', event => {
         const message = JSON.parse(event.data);
         handlers[message.t]?.(message);
@@ -54,6 +53,15 @@ function join() {
             showGone('you lost your spot', 'The connection dropped.');
         }
     });
+}
+
+async function socketUrl() {
+    const config = await fetch('/api/config').then(response => response.ok ? response.json() : {}).catch(() => ({}));
+    if (config.socket) {
+        return config.socket;
+    }
+    const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+    return `${protocol}://${location.host}/ws`;
 }
 
 function send(message) {

@@ -48,7 +48,7 @@ Then open `http://localhost:8080`.
 
 ## Deploy
 
-The line has to live in one long-running process, so this does not run on Vercel or other serverless hosts. Any small VPS, Railway or Fly.io works:
+The line has to live in one long-running process, so the server runs on a VPS, Railway or Fly.io:
 
 ```bash
 docker build -t alone .
@@ -64,5 +64,7 @@ alone.maximjsx.com {
 ```
 
 Caddy passes WebSocket upgrades through on its own.
+
+The page can also stay on Vercel while the line runs elsewhere: set `WS_URL` (for example `wss://example.com/ws`) and the page connects there.
 
 <div align="center"><sub>MIT | made by <a href="https://github.com/maximjsx">maximjsx</a></sub></div>
