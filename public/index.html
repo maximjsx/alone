@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>alone</title>
+    <meta name="description" content="Only one person in the world can be on this website at a time. Get in line.">
+    <meta property="og:title" content="alone">
+    <meta property="og:description" content="Only one person in the world can be on this website at a time.">
+    <meta property="og:url" content="https://alone.maximjsx.com">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-screen="door">
+<main>
+    <section class="screen" id="door">
+        <p class="kicker">alone.maximjsx.com</p>
+        <h1>Only one person in the world<br>can be on this website.</h1>
+        <p class="sub">Right now, that is not you.</p>
+        <button class="action" id="join">Get in line</button>
+        <p class="fine">Keep the tab open. It beeps when it is your turn.</p>
+    </section>
+
+    <section class="screen" id="line">
+        <p class="kicker">your place in line</p>
+        <div class="position" id="position">-</div>
+        <p class="sub" id="ahead"></p>
+        <dl class="facts">
+            <div><dt>wait</dt><dd id="eta">-</dd></div>
+            <div><dt>in line</dt><dd id="waiting">-</dd></div>
+            <div><dt>have been inside</dt><dd id="visitors">-</dd></div>
+        </dl>
+        <p class="inside-now" id="inside-now"></p>
+        <p class="fine">Closing this tab gives up your spot.</p>
+    </section>
+
+    <section class="screen" id="ready">
+        <p class="kicker">it is your turn</p>
+        <h1>The room is empty.</h1>
+        <button class="action pulse" id="claim">Go inside</button>
+        <p class="fine"><span id="claim-left">15</span> seconds, then the next person gets it.</p>
+    </section>
+
+    <section class="screen" id="inside">
+        <div class="clock"><div class="bar" id="bar"></div></div>
+        <p class="kicker">visitor <span id="number"></span>, you are alone here</p>
+        <span class="seconds" id="seconds">60</span>
+        <figure class="note">
+            <blockquote id="note-text"></blockquote>
+            <figcaption id="note-by"></figcaption>
+        </figure>
+        <form id="write">
+            <label for="text">Leave something for the next person.</label>
+            <textarea id="text" maxlength="200" rows="3" placeholder="They will see it, and only them."></textarea>
+            <div class="row">
+                <span class="count" id="count">200</span>
+                <button class="action small" type="submit">Leave it</button>
+            </div>
+        </form>
+        <p class="sub hidden" id="saved"></p>
+    </section>
+
+    <section class="screen" id="over">
+        <p class="kicker">your minute is over</p>
+        <h1 id="over-title"></h1>
+        <p class="sub" id="over-sub"></p>
+        <button class="action" id="again">Get back in line</button>
+    </section>
+
+    <section class="screen" id="gone">
+        <p class="kicker" id="gone-kicker">you lost your spot</p>
+        <h1 id="gone-title">The connection dropped.</h1>
+        <button class="action" id="retry">Get back in line</button>
+    </section>
+</main>
+<footer>made by <a href="https://github.com/maximjsx">maximjsx</a></footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "alone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A website that only one person in the world can be on at a time.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "MIT"
+}
